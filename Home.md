@@ -1,5 +1,6 @@
 This is a simple framework for constructing data in Apex tests. This framework allows you to avoid copy/pasting and set default values once, in a custom metadata table.
 
+## Usage
 There's a `Test_Code_Default__mdt` table, where enter a value for each default. For example, if you have a custom field `Resolution__c` on `Case` that is a picklist, you can default it value "Resolved" by creating a metadata record as follows:
 
 | Field      | Value |
@@ -18,6 +19,35 @@ Then, in your test class, to create a Case, you would:
 This will return the Case object. Optionally you can pass it a boolean parameter to indicate whether the object should be inserted.
 
 `   Case c = (Case) TestUtil.newObject('Case',true);  // Inserts the Case as well`
+
+### Special Cases
+
+** Name, LastName, Title, Subject Fields ** - If the field is Name, LastName, Title, or Subject, the process will append a number to the end. So if you have Title = 'Test Account' the first record will be 'Test Account 1' and the second will be 'Test Account 2', etc.
+
+**Record Types** - if the field you are populating is `RecordTypeId` the system will look up the ID of the Record Type and insert it. So for Record Types, use Text Value and use the display value; the system will swap out the ID of the RT for you.
+
+**Lookups** - If you are confident there is data, you can specify a Lookup. This is helpful for things like parent Account of Contacts. To use a Lookup default, specify the Lookup Field, Lookup Value, and Lookup Type. For example, to set up a lookup to a parent Account on a Contact, set up a default record as follows:
+| Field      | Value |
+| ----------- | ----------- |
+| sObject__c      | Case       |
+| sObjectField__c   | AccountId        |
+| Type__c   | Lookup        |
+| Lookup_Field__c   | Name        |
+| Lookup_Value__c   | Sample Account Name        |
+| Lookup_Type__c   | Account        |
+
+This would set the default `AccountId` on Contact to the Id of the Account with Name = 'Sample Account Name'.
+
+## Suppress a Default Value
+
+If you don't want a particular value to be used you can suppress it:
+
+```
+TestUtil.suppressDefault(Account.Name);
+Account a = (Account) TestUtil.newObject('Account'); // Will not populate 'Name' attribute
+```
+
+## DML Wrappers
 
 You can also use the DML wrappers:
 
