@@ -22,7 +22,7 @@ This will return the Case object. Optionally you can pass it a boolean parameter
 
 ### Special Cases
 
-** Name, LastName, Title, Subject Fields ** - If the field is Name, LastName, Title, or Subject, the process will append a number to the end. So if you have Title = 'Test Account' the first record will be 'Test Account 1' and the second will be 'Test Account 2', etc.
+**Name, LastName, Title, Subject Fields** - If the field is Name, LastName, Title, or Subject, the process will append a number to the end. So if you have Title = 'Test Account' the first record will be 'Test Account 1' and the second will be 'Test Account 2', etc.
 
 **Record Types** - if the field you are populating is `RecordTypeId` the system will look up the ID of the Record Type and insert it. So for Record Types, use Text Value and use the display value; the system will swap out the ID of the RT for you.
 
