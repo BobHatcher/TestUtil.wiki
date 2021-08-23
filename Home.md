@@ -19,6 +19,12 @@ This will return the Case object. Optionally you can pass it a boolean parameter
 
 `   Case c = (Case) TestUtil.newObject('Case',true);  // Inserts the Case as well`
 
+You can also use the DML wrappers:
+
+`Case c = TestUtil.updateRecord(c);`
+
+This is useful to adhere to since you can expand on the test factory to insert performance tracking/tracing, etc.
+
 ## Other Stuff
 This package contains some other items such as my `MyException` class, which creates an `Error__c` object when there is an error, so you can create a Case against it and/or report on it.
 
