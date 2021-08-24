@@ -51,9 +51,9 @@ Account a = (Account) TestUtil.newObject('Account'); // Will not populate 'Name'
 
 You can also use the DML wrappers:
 
-`Case c = TestUtil.updateRecord(c);`
+`TestUtil.updateRecord(c);`
 
-This is useful to adhere to since you can expand on the test factory to insert performance tracking/tracing, etc.
+This is useful to adhere to since you can expand on the test factory to insert performance tracking/tracing, etc. They are all static so the updated values will be returned to your variable.
 
 ## Other Stuff
 This package contains some other items such as my `MyException` class, which creates an `Error__c` object when there is an error, so you can create a Case against it and/or report on it.
